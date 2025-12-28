@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>akgroups | Premier Recruiting Agency</title>
+    <meta name="description"
+        content="akgroups connects world-class companies with top-tier professionals. Your partner in strategic recruitment and career growth.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --secondary: #06b6d4;
+            --bg-dark: #020617;
+            --bg-card: rgba(15, 23, 42, 0.6);
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #f59e0b;
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --gradient-startup: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        /* --- Components --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .badge-usp {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent);
+            padding: 0.5rem 1.25rem;
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--glass-border);
+            color: var(--text-light);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--text-light);
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: var(--transition);
+        }
+
+        .glass-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-light);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .mobile-menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background-color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .mobile-menu-toggle.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .mobile-menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-toggle.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            display: block;
+            background: linear-gradient(to right, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        /* --- Services --- */
+        .section {
+            padding: 8rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        /* --- Stats --- */
+        .stats {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 4rem 0;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* --- Contact --- */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        input,
+        textarea {
+            padding: 1rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: white;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background: var(--bg-dark);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                transition: 0.5s ease;
+                z-index: 1000;
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.5rem;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            #headerBtn {
+                display: none;
+                /* Hide button on mobile to save space */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="header">
+        <div class="container nav">
+            <a href="#" class="logo">AKgroups</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#contact" class="btn btn-primary" id="headerBtn" style="padding: 0.6rem 1.5rem;">Hire Top
+                    Talent</a>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="badge-usp reveal">Zero-Risk Hiring Model</div>
+                    <h1>
+                        <span>Scale Faster.</span>
+                        <span
+                            style="background: var(--gradient-startup); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Pay
+                            Only On Join.</span>
+                    </h1>
+                    <p>Stop wasting budget on recruitment fees that don't convert. We find the top 1% talent for your
+                        startup, and you only pay us when they've successfully joined your team.</p>
+                    <div class="hero-btns">
+                        <a href="#contact" class="btn btn-primary">Hire Risk-Free</a>
+                        <a href="#how-it-works" class="btn btn-outline">See How It Works</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="section" id="how-it-works" style="background: rgba(255,255,255,0.01);">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Your Success is Our Success</h2>
+                    <p>A simple, transparent process designed specifically for high-growth startups.</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="glass-card reveal">
+                        <div class="service-icon" style="background: rgba(139, 92, 246, 0.15);">1</div>
+                        <h3>Smart Discovery</h3>
+                        <p>We deep-dive into your culture and tech stack to find the exact match from our exclusive
+                            talent pool.</p>
+                    </div>
+                    <div class="glass-card reveal">
+                        <div class="service-icon" style="background: rgba(6, 182, 212, 0.15);">2</div>
+                        <h3>Expert Vetting</h3>
+                        <p>Candidates undergo rigorous technical and behavioral assessments before they ever reach your
+                            desk.</p>
+                    </div>
+                    <div class="glass-card reveal">
+                        <div class="service-icon" style="background: rgba(245, 158, 11, 0.15);">3</div>
+                        <h3>Pay On Success</h3>
+                        <p>No upfront costs. No retainer fees. You only fulfill the invoice after the candidate begins
+                            their journey with you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats" style="background: transparent; border: none; padding: 6rem 0;">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="glass-card reveal" style="text-align: center; padding: 3rem 2rem;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🎯</div>
+                        <h3
+                            style="font-size: 3rem; background: var(--gradient-startup); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                            500+</h3>
+                        <p
+                            style="color: var(--text-muted); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 0.8rem;">
+                            Successful Placements</p>
+                    </div>
+                    <div class="glass-card reveal" style="text-align: center; padding: 3rem 2rem;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🛡️</div>
+                        <h3
+                            style="font-size: 3rem; background: var(--gradient-startup); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                            98%</h3>
+                        <p
+                            style="color: var(--text-muted); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 0.8rem;">
+                            90-Day Retention</p>
+                    </div>
+                    <div class="glass-card reveal" style="text-align: center; padding: 3rem 2rem;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🚀</div>
+                        <h3
+                            style="font-size: 3rem; background: var(--gradient-startup); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                            50+</h3>
+                        <p
+                            style="color: var(--text-muted); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 0.8rem;">
+                            Partner Companies</p>
+                    </div>
+                    <div class="glass-card reveal" style="text-align: center; padding: 3rem 2rem;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">⚡</div>
+                        <h3
+                            style="font-size: 3rem; background: var(--gradient-startup); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                            14 Days</h3>
+                        <p
+                            style="color: var(--text-muted); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 0.8rem;">
+                            Avg. Time to Hire</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section" id="services">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Our Specializations</h2>
+                    <p>Providing end-to-end recruitment services across diverse industries and leadership levels.</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="glass-card reveal">
+                        <div class="service-icon">💼</div>
+                        <h3>Executive Search</h3>
+                        <p>Identifying and attracting high-caliber directors and leaders to drive your organization
+                            forward.
+                        </p>
+                    </div>
+                    <div class="glass-card reveal">
+                        <div class="service-icon">⚡</div>
+                        <h3>Tech Recruitment</h3>
+                        <p>Placing top 1% software engineers, product managers, and UI/UX designers in innovative
+                            startups.
+                        </p>
+                    </div>
+                    <div class="glass-card reveal">
+                        <div class="service-icon">🛡️</div>
+                        <h3>Compliance & HR</h3>
+                        <p>Dedicated talent solutions for legal, finance, and human resources with strict vetting
+                            processes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="contact-content">
+                    <div class="reveal">
+                        <h2 style="font-size: 3.5rem; margin-bottom: 1.5rem;">Ready to build your <span
+                                style="color: var(--primary);">dream team?</span></h2>
+                        <p style="color: var(--text-muted); font-size: 1.2rem; margin-bottom: 2rem;">Drop us a line and
+                            one
+                            of our expert consultants will reach out to discuss your specific needs within 24 hours.</p>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <span
+                                    style="background: var(--primary); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">📍</span>
+                                <span>Chennai, India</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <span
+                                    style="background: var(--secondary); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">📧</span>
+                                <span>akgroups.talent@gmail.com</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card reveal"
+                        style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2rem; padding: 4rem 2.5rem;">
+                        <div
+                            style="background: rgba(99, 102, 241, 0.1); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: var(--primary);">
+                            ✉️
+                        </div>
+                        <div>
+                            <h3 style="font-size: 2rem; margin-bottom: 1rem;">Direct Inquiry</h3>
+                            <p style="color: var(--text-muted); margin-bottom: 2rem;">Click below to send us an email
+                                directly. We typically respond within 24 hours.</p>
+                        </div>
+                        <a href="mailto:akgroups.talent@gmail.com?subject=Inquiry from akgroups website"
+                            class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem; width: 100%;">
+                            Email Us Now
+                        </a>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">Opens in your default email application
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding: 4rem 0; border-top: 1px solid var(--glass-border); text-align: center;">
+        <div class="container">
+            <p style="color: var(--text-muted);">&copy; 2025 akgroups. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Header transparency on scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal animations on scroll
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Direct contact via mailto (akgroups)
+
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('mobileMenuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
